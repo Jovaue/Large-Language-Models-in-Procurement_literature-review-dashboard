@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLMs in Procurement – Systematic Literature Review Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --surface-1:#ffffff; --text-primary:#191919; --text-secondary:#666666;
+    --grid:#e6e6e6;
+    --series-1:#257de0; --series-2:#f47230; --series-3:#00b894; --series-4:#f2a600; --series-5:#ee7fac;
+    --seq-250:#84b9f3; --seq-350:#519ced; --seq-450:#257de0; --seq-550:#1b64be; --seq-650:#0f4a96;
+  }
+  body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:14px; }
+  .chart-box { position:relative; height:300px; }
+  .row-link { cursor:pointer; }
+  .row-link:hover td { background:#eef2ff; }
+  details > summary { cursor:pointer; list-style:none; }
+  details > summary::-webkit-details-marker { display:none; }
+  details[open] .chev { transform:rotate(90deg); }
+  .chev { transition:transform .15s; display:inline-block; }
+  .pill { font-size:11px; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+  sup.cite { color:#4338ca; font-weight:600; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<!-- HEADER -->
+<header class="bg-slate-900 text-white">
+  <div class="max-w-7xl mx-auto px-6 py-10">
+    <p class="text-indigo-300 text-xs font-semibold tracking-widest uppercase">Systematic Literature Review · PRISMA 2020 · Business Informatics</p>
+    <h1 class="text-3xl md:text-4xl font-bold mt-2 leading-tight">Large Language Models in Procurement</h1>
+    <p class="text-slate-300 mt-1 text-lg">Potentials, risks and transferability to the aerospace industry</p>
+    <div class="mt-6 bg-slate-800/70 border border-slate-700 rounded-xl p-5">
+      <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold">Research Question</p>
+      <p class="mt-1 text-slate-100">How do Large Language Models support procurement processes – in particular supplier selection, supplier negotiation, buyer–supplier interaction and procurement contracts – and which risks and barriers limit their transferability to highly regulated industries such as aerospace?</p>
+    </div>
+    <p class="text-slate-400 text-sm mt-4">Johannes van Uehm, Riga Technical University (Erasmus, WS 2026/27) · Workshop: Prof. Ingars Eriņš · Submission: Doc. Ilze Birzniece · Search date: 26 Nov 2026</p>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 py-8 space-y-8">
+
+<!-- KPI CARDS -->
+<section>
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+    <div class="card p-5"><p class="text-xs text-slate-500 uppercase tracking-wide">Records identified</p><p class="text-3xl font-bold text-slate-900 mt-1">945</p><p class="text-xs text-slate-500 mt-1">Scopus 765 · WoS 180</p></div>
+    <div class="card p-5"><p class="text-xs text-slate-500 uppercase tracking-wide">After deduplication</p><p class="text-3xl font-bold text-slate-900 mt-1">798</p><p class="text-xs text-slate-500 mt-1">147 duplicates merged (Zotero)</p></div>
+    <div class="card p-5"><p class="text-xs text-slate-500 uppercase tracking-wide">Full texts sought</p><p class="text-3xl font-bold text-slate-900 mt-1">73</p><p class="text-xs text-slate-500 mt-1">725 excluded at title/abstract</p></div>
+    <div class="card p-5"><p class="text-xs text-slate-500 uppercase tracking-wide">Full texts assessed</p><p class="text-3xl font-bold text-slate-900 mt-1">24</p><p class="text-xs text-slate-500 mt-1">49 without retrievable PDF</p></div>
+    <div class="card p-5 border-indigo-300 bg-indigo-50"><p class="text-xs text-indigo-700 uppercase tracking-wide font-semibold">Studies included</p><p class="text-3xl font-bold text-indigo-700 mt-1">7</p><p class="text-xs text-indigo-700/80 mt-1">analysed in NotebookLM</p></div>
+  </div>
+</section>
+
+<!-- SEARCH STRATEGY -->
+<section class="card p-6">
+  <h2 class="text-xl font-bold text-slate-900">Search strategy</h2>
+  <div class="grid md:grid-cols-3 gap-6 mt-4 text-sm">
+    <div>
+      <p class="font-semibold text-slate-700">Databases</p>
+      <p class="mt-1 text-slate-600">Scopus and Web of Science Core Collection, selected via SearchSmart (subjects: Computer Science; Business &amp; Economics; Boolean support). Both index the purchasing/SCM and information-systems journals plus IEEE/ACM/Springer proceedings where most LLM work appears.</p>
+    </div>
+    <div class="md:col-span-2">
+      <p class="font-semibold text-slate-700">Scopus query as executed on 26 Nov 2026 (Advanced search)</p>
+      <pre class="mt-1 bg-slate-900 text-emerald-200 text-xs rounded-lg p-3 whitespace-pre-wrap">( "generative AI" OR "generative artificial intelligence" OR "large language model*" OR "ChatGPT" OR "GPT-4*" )
+AND TITLE-ABS-KEY ( "procurement" OR "purchasing process*" OR "purchasing management" OR "supplier selection" OR "supplier negotiation*" OR "buyer-supplier" OR "procurement contract*" )
+AND PUBYEAR &gt; 2022</pre>
+      <p class="text-xs text-slate-500 mt-1">Without a field code, Scopus searched the GenAI block in all fields (incl. references), which broadened the result set; records that merely cite GenAI were removed during screening (E2). A field-restricted re-run (TITLE-ABS-KEY on both blocks, 27 Nov 2026) returned 285 records and contains all 7 included studies, so the final selection is robust. Re-running the executed query on 27 Nov returned 770 records (+5 newly indexed). Web of Science (26 Nov 2026): same structure as in Scopus – first block without a field tag, second block as TS=(…), plus PY=(2023-2026): ( "generative AI" OR … OR "GPT-4*" ) AND TS=( "procurement" OR … OR "procurement contract*" ) AND PY=(2023-2026). A first, broader draft query (incl. "LLM", "tender*", "sourcing") returned 9,520 Scopus records and was refined because of homonyms (e.g. LLM = Master of Laws, tender = tenderness).</p>
+    </div>
+  </div>
+  <div class="grid md:grid-cols-2 gap-6 mt-5 text-sm">
+    <div>
+      <p class="font-semibold text-slate-700">Exclusion criteria – title/abstract screening</p>
+      <ul class="mt-1 text-slate-600 space-y-1">
+        <li><b>E1</b> no procurement focus / off-topic (e.g. organ procurement, consumer purchasing, energy markets) – <b>518</b></li>
+        <li><b>E2</b> GenAI/LLM not central to the study – <b>207</b></li>
+        <li><b>E3</b> not peer-reviewed / not English – 0 (both databases index peer-reviewed sources only)</li>
+        <li><b>E4</b> full text not retrievable via Zotero "Find Available PDFs" – <b>49</b></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-semibold text-slate-700">Exclusion criteria – full-text eligibility (24 assessed)</p>
+      <ul class="mt-1 text-slate-600 space-y-1">
+        <li><b>FT-R1</b> public-sector tendering context, low transferability to industrial purchasing – <b>10</b></li>
+        <li><b>FT-R2</b> bidder-side / construction document processing, not buyer-side procurement – <b>2</b></li>
+        <li><b>FT-R3</b> secondary study (literature review) – <b>1</b></li>
+        <li><b>FT-R4</b> LLM only peripheral or no evaluation of the LLM component – <b>4</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CHARTS -->
+<section class="grid lg:grid-cols-2 gap-6">
+  <div class="card p-6">
+    <h3 class="font-bold text-slate-900">PRISMA flow</h3>
+    <p class="text-xs text-slate-500">Records remaining at each stage (Scopus + Web of Science)</p>
+    <div class="chart-box mt-3"><canvas id="prismaChart" aria-label="PRISMA funnel chart"></canvas></div>
+  </div>
+  <div class="card p-6">
+    <h3 class="font-bold text-slate-900">Screened records by publication year</h3>
+    <p class="text-xs text-slate-500">All 798 unique records – the field is very young and growing fast (*2027 = online-first records)</p>
+    <div class="chart-box mt-3"><canvas id="yearChart" aria-label="Publications by year bar chart"></canvas></div>
+  </div>
+  <div class="card p-6">
+    <h3 class="font-bold text-slate-900">Included studies by procurement process</h3>
+    <p class="text-xs text-slate-500">n = 7 full-text studies, primary process as classified in the literature matrix</p>
+    <div class="chart-box mt-3"><canvas id="processChart" aria-label="Procurement process doughnut chart"></canvas></div>
+  </div>
+  <div class="card p-6">
+    <h3 class="font-bold text-slate-900">Proposed LLM pipeline vs. plain LLM baseline</h3>
+    <p class="text-xs text-slate-500">Main metric reported by each study (F1 or accuracy, 0–1). Plain = generic LLM without fine-tuning, multi-agent or symbolic layer. In Haufe &amp; Stolzenburg the plain LLM wins; their best model (0.899) uses no LLM at all.</p>
+    <div class="chart-box mt-3"><canvas id="perfChart" aria-label="Performance comparison bar chart"></canvas></div>
+  </div>
+</section>
+
+<!-- EVIDENCE DIRECTION -->
+<section class="card p-6">
+  <h2 class="text-xl font-bold text-slate-900">Evidence direction (Consensus.app check)</h2>
+  <p class="text-sm text-slate-600 mt-1">Question: <i>"Do large language models improve supplier selection, supplier negotiation and procurement contract processes compared to traditional manual approaches?"</i> Consensus (Deep mode, 6 searches, 105 papers read) summarised the wider literature as <b>"yes, with limitations"</b>. No Consensus Meter was produced because it requires at least five papers that answer the question directly – itself a sign of the thin empirical base. The included studies point the same way.</p>
+  <div class="grid md:grid-cols-3 gap-4 mt-4 text-sm">
+    <div class="rounded-xl border border-emerald-300 bg-emerald-50 p-4"><p class="font-semibold text-emerald-800">● Strongest: contract review</p><p class="text-emerald-900/80 mt-1">Clear gains in speed and clause-risk detection, but final quality control remains unreliable without rules and human review.</p></div>
+    <div class="rounded-xl border border-amber-300 bg-amber-50 p-4"><p class="font-semibold text-amber-800">◐ Moderate: supplier selection</p><p class="text-amber-900/80 mt-1">LLMs approach expert judgement and exploit unstructured data; hard evidence of better real purchasing outcomes is rare.</p></div>
+    <div class="rounded-xl border border-rose-300 bg-rose-50 p-4"><p class="font-semibold text-rose-800">○ Mixed: negotiation</p><p class="text-rose-900/80 mt-1">High deal rates, but plain LLM agents concede too much; gains appear only with structured or trained agents.</p></div>
+  </div>
+</section>
+
+<!-- LITERATURE MATRIX -->
+<section class="card p-6">
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+    <div>
+      <h2 class="text-xl font-bold text-slate-900">Literature matrix</h2>
+      <p class="text-sm text-slate-500">Click a row to open the paper's DOI in a new tab.</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <input id="q" type="search" placeholder="Search author, title, finding…" class="border border-slate-300 rounded-lg px-3 py-2 text-sm w-64 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+      <select id="fProc" class="border border-slate-300 rounded-lg px-3 py-2 text-sm"><option value="">All processes</option></select>
+      <select id="fMeth" class="border border-slate-300 rounded-lg px-3 py-2 text-sm"><option value="">All methods</option></select>
+    </div>
+  </div>
+  <div class="overflow-x-auto mt-4">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-left text-xs uppercase tracking-wide text-slate-500 border-b border-slate-200">
+          <th class="py-2 pr-3">Study</th><th class="py-2 pr-3">Procurement process</th><th class="py-2 pr-3">Context &amp; data</th><th class="py-2 pr-3">LLM / setup</th><th class="py-2 pr-3">Method &amp; sample</th><th class="py-2">Key finding</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <p id="count" class="text-xs text-slate-500 mt-2"></p>
+  </div>
+</section>
+
+<!-- SYNTHESIS -->
+<section class="card p-6">
+  <h2 class="text-xl font-bold text-slate-900">Synthesis</h2>
+  <p class="text-xs text-slate-500">Draft written from the full-text analysis and polished with Paperpal ("Make Academic").</p>
+  <p class="mt-3 text-slate-700 leading-relaxed">LLMs can perform many procurement tasks more rapidly than manual or rule-based methods. In a semiconductor case, GPT-based risk signals improved supplier allocation (Lin et al., 2025), while a fine-tuned LLM identified deep-tier supplier factories with up to 86.7% accuracy in hours rather than weeks (Mizushina et al., 2025). RAG-based systems identified risky contract clauses substantially more effectively than plain LLMs or checklists (An et al., 2026; Lei, 2026). However, the papers report differing findings on the capabilities of plain LLMs: generic models performed poorly without fine-tuning or structured reasoning (Mizushina et al., 2025; Mishra &amp; Bhatt, 2026), whereas a large plain LLM nearly matched a neurosymbolic pipeline (Haufe &amp; Stolzenburg, 2027). Most tests relied on synthetic data, simulations, or small samples, and none examined aerospace, where export control, AS/EN 9100, and confidentiality add complexity.</p>
+</section>
+
+<!-- CONTRADICTIONS -->
+<section class="card p-6">
+  <h2 class="text-xl font-bold text-slate-900">Contradictions &amp; debates across authors</h2>
+  <p class="text-sm text-slate-600 mt-1">While all seven papers apply structured LLM architectures to procurement tasks, their findings reveal methodological tensions, conflicting empirical results and nuanced perspectives along four dimensions.</p>
+  <div class="grid md:grid-cols-2 gap-4 mt-4 text-sm">
+    <div class="rounded-xl border border-slate-200 p-4">
+      <p class="font-semibold text-slate-900">(a) Accuracy &amp; reliability of LLM outputs</p>
+      <p class="text-slate-600 mt-2"><b>Direct LLM vs. retrieval/agent grounding.</b> Ungrounded LLMs show hallucinations, legal inaccuracies and uncalibrated risk scoring when applied directly to contracts or vendor selection. In contract review, direct prompting yields low precision (0.58) and high redundancy (32.5%) (Lei, 2026), while single-agent setups miss critical high-risk clauses (An et al., 2026).</p>
+      <p class="text-slate-600 mt-2"><b>Accuracy vs. explainability.</b> Haufe &amp; Stolzenburg (2027) find that a pure, non-LLM Logic Tensor Network on TF-IDF features reaches a higher F1 (0.899) than LLM-based neurosymbolic pipelines (0.874 MCSR-BestConf+LTN; 0.782 CISC+LTN) and a standalone 14B LLM (0.843). LLM integration is justified mainly by explainable text evidence rather than superior accuracy.</p>
+      <p class="text-slate-600 mt-2"><b>Operational sufficiency vs. model precision.</b> Generic LLMs reach only 47.5–53.3% in deep-tier site discovery, fine-tuning with ISO metadata 80.1–86.7%; procurement officers consider ~60% operationally sufficient because manual investigations are too slow (Mizushina et al., 2025).</p>
+    </div>
+    <div class="rounded-xl border border-slate-200 p-4">
+      <p class="font-semibold text-slate-900">(b) Negotiation outcomes &amp; buyer–supplier relationships</p>
+      <p class="text-slate-600 mt-2"><b>Weak bargaining of plain LLMs.</b> Standard GPT-5.2 buyers concede prematurely and capture only 0.100–0.300 Buyer Price Advantage; with latent-preference inference and monotonicity constraints (ALIGN) they capture 1.75× to 6.6× more surplus, up to 0.725 (Mishra &amp; Bhatt, 2026).</p>
+      <p class="text-slate-600 mt-2"><b>Zero-sum bargaining vs. collaborative SRM.</b> Mishra &amp; Bhatt treat buyer–supplier interaction as a single-issue game focused on extracting value from hidden seller costs. Joshi et al. (2026) and Lin et al. (2025) caution against purely transactional or reactive decision-making; Joshi et al. highlight that over-indexing on real-time news sentiment or short-term PR crises can cause unjustified vendor disqualifications and damage long-term supplier relationships.</p>
+    </div>
+    <div class="rounded-xl border border-slate-200 p-4">
+      <p class="font-semibold text-slate-900">(c) Autonomy vs. human-in-the-loop</p>
+      <p class="text-slate-600 mt-2"><b>Decision support in high-liability tasks.</b> In contract review and offer validation, An et al. (2026), Lei (2026) and Haufe &amp; Stolzenburg (2027) do not allow autonomous execution. An et al. keep final approval with human experts and feed overrides back into an institutional memory; Lei uses a "fail-only" strategy that drafts revisions solely for human legal verification.</p>
+      <p class="text-slate-600 mt-2"><b>(Semi-)autonomous execution.</b> Lin et al. (2025) run a closed-loop sensing-to-decision pipeline in which RL agents reallocate weekly order volumes across 18 suppliers with sub-minute inference, while humans steer quarterly Pareto contract optimisation (NSGA-II). Mizushina et al. (2025) resolve roughly 80% of mapping cases automatically and route the remaining 20% to specialists.</p>
+    </div>
+    <div class="rounded-xl border border-slate-200 p-4">
+      <p class="font-semibold text-slate-900">(d) Data confidentiality, security &amp; governance</p>
+      <p class="text-slate-600 mt-2"><b>On-premises vs. cloud.</b> An et al., Haufe &amp; Stolzenburg and Joshi et al. state that public cloud LLM APIs are unusable for confidential contract review and public procurement because of data sovereignty, GDPR and trade-secret rules, and deploy local models (Qwen3-14B, Qwen2.5-14B, Llama 2). Lin et al. and Mishra &amp; Bhatt rely on commercial cloud LLMs; Lin et al. address EU AI Act and prompt-injection risks through data minimisation and hashing (only hashed supplier IDs and numeric risk scores) and a private blockchain audit ledger.</p>
+      <p class="text-slate-600 mt-2"><b>Governance of deep-tier visibility.</b> Mizushina et al. warn that automatically uncovering factory locations creates risks of improperly scouting competitors' supply chains and call for output abstraction and role-based access control.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GAPS -->
+<section class="card p-6">
+  <h2 class="text-xl font-bold text-slate-900">Three research gaps</h2>
+  <p class="text-xs text-slate-500">Synthesised from the explicit limitations and future-research recommendations of the seven papers (NotebookLM gap analysis, verified against the PDFs).</p>
+  <div class="grid md:grid-cols-3 gap-4 mt-4 text-sm">
+    <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-4">
+      <p class="text-indigo-700 font-bold text-xs uppercase tracking-wide">Gap 1</p>
+      <p class="font-semibold text-slate-900 mt-1">Validation in high-liability, highly regulated domains (aerospace, defence &amp; export control)</p>
+      <p class="text-slate-600 mt-2"><b>What the sources state:</b> authors name their domain choice as a limitation and recommend further industries (consumer electronics, pharmaceuticals, food, electric products). Current frameworks rely on on-premises deployment to meet GDPR or corporate confidentiality rules.</p>
+      <p class="text-slate-600 mt-2"><b>The gap:</b> no empirical validation of LLM agents under export control (ITAR/EAR) or aerospace quality standards (AS9100). There, releasing technical descriptions or CAD/BOM metadata to unvetted models or cloud APIs constitutes a federal offense, and quality failures carry zero-tolerance safety implications that contrast with the ~60–80% accuracy deemed operationally acceptable for commercial machinery.</p>
+    </div>
+    <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-4">
+      <p class="text-indigo-700 font-bold text-xs uppercase tracking-wide">Gap 2</p>
+      <p class="font-semibold text-slate-900 mt-1">Cross-clause reasoning &amp; multi-issue / single-source contracting</p>
+      <p class="text-slate-600 mt-2"><b>What the sources state:</b> contract analysis is limited to isolated clause-level review (Lei, 2026), single-document classification (Haufe &amp; Stolzenburg, 2027) or single-issue price bargaining (Mishra &amp; Bhatt, 2026); cross-clause consistency between payment, warranty, acceptance and liability and multi-issue trade-offs remain open.</p>
+      <p class="text-slate-600 mt-2"><b>The gap:</b> no framework addresses long-term single-source contracting, where buyers cannot shift order volumes when risk signals spike (as assumed by Lin et al., 2025), nor complex multi-document agreements with flow-down defence clauses or multi-issue negotiations balancing technical performance, liquidated damages and IP rights.</p>
+    </div>
+    <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-4">
+      <p class="text-indigo-700 font-bold text-xs uppercase tracking-wide">Gap 3</p>
+      <p class="font-semibold text-slate-900 mt-1">Low-signal regimes, data opacity &amp; supplier confidentiality</p>
+      <p class="text-slate-600 mt-2"><b>What the sources state:</b> supplier monitoring depends on web news, social media and public ISO filings; performance degrades with fewer than three articles per supplier and month (Lin et al., 2025), for SMEs with minimal digital footprint and when trading firms conceal factory locations (Mizushina et al., 2025). Authors also note risks of PR-driven vendor disqualification and competitor scouting.</p>
+      <p class="text-slate-600 mt-2"><b>The gap:</b> in defence and high-tech single-source procurement, suppliers deliberately keep an invisible digital footprint. No framework shows how LLMs can model risk or verify deep-tier sites under such opacity without public web scraping or compromising proprietary supplier data.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IMPLICATIONS -->
+<section class="card p-6">
+  <h2 class="text-xl font-bold text-slate-900">Implications for aerospace procurement</h2>
+  <ul class="mt-3 text-sm text-slate-700 space-y-2 list-disc pl-5">
+    <li><b>Start with document-centric tasks.</b> Contract and offer review show the most robust gains, provided outputs are grounded in company rules and every finding is traceable to a clause.</li>
+    <li><b>Use local or private models.</b> Export-controlled technical data and supplier quotes cannot be sent to public cloud APIs; An et al. (2026) show mid-size on-premises models can reach F1 0.90 with retrieval.</li>
+    <li><b>Domain adaptation matters.</b> Generic models underperform on supply-chain knowledge (Mizushina et al., 2025); aerospace part data, certificates and approved-supplier lists would be needed for adaptation.</li>
+    <li><b>Keep humans in charge of negotiation and award decisions.</b> Plain LLM negotiators leave value on the table (Mishra &amp; Bhatt, 2026); structured guardrails and approval steps are required.</li>
+  </ul>
+</section>
+
+<!-- METHOD NOTE -->
+<section class="card p-6 text-sm text-slate-600">
+  <h2 class="text-xl font-bold text-slate-900">Workflow &amp; tools</h2>
+  <ol class="mt-3 space-y-1 list-decimal pl-5">
+    <li><b>SearchSmart</b> – database selection (Computer Science, Business &amp; Economics, Boolean support).</li>
+    <li><b>Scopus + Web of Science</b> – RIS export (765 + 180 records).</li>
+    <li><b>Zotero</b> – deduplication (147 merged), PDF retrieval (366 of 798 records with PDF), clean RIS export.</li>
+    <li><b>Consensus</b> – evidence-direction check ("yes, with limitations").</li>
+    <li><b>Title/abstract screening</b> – rule-based keyword pre-screen on all 798 records, manual check of every included and borderline record; clean dataset also loaded into the <b>Elicit</b> library.</li>
+    <li><b>ResearchRabbit</b> – citation network of the 7 seeds (20 recommendations). The recommendations were generic agentic-AI, ERP-security and survey papers without a procurement evaluation, so no study was added; the sparse links between the seeds confirm that this research stream is very recent and still fragmented.</li>
+    <li><b>NotebookLM</b> – full-text analysis of the 7 PDFs (method comparison, contradictions, research gaps) with citation spot-checks.</li>
+    <li><b>Paperpal</b> – academic polishing of the synthesis paragraph.</li>
+  </ol>
+  <p class="mt-3 text-xs">Note: for Haufe &amp; Stolzenburg (2027) the analysed full text is the authors' open-access preprint (arXiv:2604.05539v2); the reference list cites the published LNCS version.</p>
+</section>
+
+<!-- BIBLIOGRAPHY -->
+<section class="card p-6">
+  <details>
+    <summary class="flex items-center gap-2 text-xl font-bold text-slate-900"><span class="chev">▶</span> APA 7th bibliography (included studies)</summary>
+    <ul class="mt-4 space-y-3 text-sm text-slate-700 pl-6" style="text-indent:-1.5rem; padding-left:1.5rem;">
+      <li>An, Y., Wu, Z., Yang, Z., Zhou, S., Yin, Y., Wang, X., &amp; Qin, P. (2026). Multi-agent orchestration of local LLMs for contract review under resource constraints. In <i>Proceedings of the 2025 5th International Conference on Big Data, Artificial Intelligence and Risk Management (ICBAR 2025)</i> (pp. 245–254). Association for Computing Machinery. <a class="text-indigo-600 underline" target="_blank" rel="noopener" href="https://doi.org/10.1145/3800227.3800266">https://doi.org/10.1145/3800227.3800266</a></li>
+      <li>Haufe, C. S., &amp; Stolzenburg, F. (2027). From large language model predicates to logic tensor networks: Neurosymbolic offer validation in regulated procurement. In <i>Lecture Notes in Computer Science</i> (Vol. 16830, pp. 236–243). Springer. <a class="text-indigo-600 underline" target="_blank" rel="noopener" href="https://doi.org/10.1007/978-3-032-32335-4_19">https://doi.org/10.1007/978-3-032-32335-4_19</a></li>
+      <li>Joshi, A., Singh, M., Parashar, D., &amp; Singh, M. (2026). A multi-agent large language model framework for intelligent vendor evaluation and risk-aware procurement decisions. <i>Scientific Reports, 16</i>. <a class="text-indigo-600 underline" target="_blank" rel="noopener" href="https://doi.org/10.1038/s41598-026-50952-x">https://doi.org/10.1038/s41598-026-50952-x</a></li>
+      <li>Lei, Y. (2026). A rule-guided retrieval-augmented framework for intelligent contract review based on clause-type classification. In <i>2026 2nd International Conference on Artificial Intelligence and Digital Ethics (ICAIDE)</i> (pp. 59–63). IEEE. <a class="text-indigo-600 underline" target="_blank" rel="noopener" href="https://doi.org/10.1109/ICAIDE69370.2026.11604567">https://doi.org/10.1109/ICAIDE69370.2026.11604567</a></li>
+      <li>Lin, C.-Y., Tseng, T.-L., &amp; Xu, H. (2025). GPT-augmented Bayesian reinforcement learning framework for multi-objective supplier selection. <i>IEEE Transactions on Engineering Management, 72</i>, 3779–3804. <a class="text-indigo-600 underline" target="_blank" rel="noopener" href="https://doi.org/10.1109/TEM.2025.3603183">https://doi.org/10.1109/TEM.2025.3603183</a></li>
+      <li>Mishra, P., &amp; Bhatt, B. (2026). ALIGN: Adaptive latent inference for guided negotiation with structured large language models. In <i>IEEE International Conference on Automation Science and Engineering (CASE)</i> (pp. 3169–3174). IEEE. <a class="text-indigo-600 underline" target="_blank" rel="noopener" href="https://doi.org/10.1109/CASE69030.2026.11704205">https://doi.org/10.1109/CASE69030.2026.11704205</a></li>
+      <li>Mizushina, K., Baba, T., Takata, M., &amp; Naono, K. (2025). Discovering deep-tier suppliers: LLM-driven manufacturing site inference for enhanced visibility. In <i>Proceedings of the 8th ACM SIGSPATIAL International Workshop on AI for Geographic Knowledge Discovery (GeoAI 2025)</i> (pp. 13–21). Association for Computing Machinery. <a class="text-indigo-600 underline" target="_blank" rel="noopener" href="https://doi.org/10.1145/3764912.3770812">https://doi.org/10.1145/3764912.3770812</a></li>
+    </ul>
+  </details>
+</section>
+
+<footer class="text-center text-xs text-slate-400 pb-6">Dashboard built as a single-file HTML page (Tailwind CSS + Chart.js). All studies are real records from the Zotero library with verified DOIs.</footer>
+</main>
+
+<script>
+const papers = [
+ {
+  "id": "An2026",
+  "study": "An et al. (2026)",
+  "title": "Multi-agent orchestration of local LLMs for contract review under resource constraints",
+  "venue": "ACM ICBAR 2025",
+  "year": 2026,
+  "process": "Procurement contracts",
+  "context": "Manufacturing enterprises operating under strict data sovereignty, privacy, and local compute resource constraints",
+  "llm": "Multi-agent orchestration of local LLMs (Controller, Retrieval, Memory, Fusion and 4 risk agents: Legal, Commercial, Technical, Supplier Credit) using local Qwen3-14B (4-bit quantized) grounded in an Enterprise Contract Knowledge Base via RAG",
+  "method": "Quantitative empirical evaluation (synthetic dataset)",
+  "sample": "300 synthetic manufacturing contracts (equipment procurement, technical service, R&D collaboration), 700 annotated clauses; 60/40 split into validation (180) and test (120) sets",
+  "finding": "Multi-agent RAG reached F1 0.90 and a Risk Clause Detection Rate of 0.94, outperforming single-agent LLM (F1 0.78), single-agent RAG (F1 0.85) and rule-based checklists (F1 0.62).",
+  "doi": "10.1145/3800227.3800266"
+ },
+ {
+  "id": "Haufe2027",
+  "study": "Haufe & Stolzenburg (2027)",
+  "title": "From large language model predicates to logic tensor networks: Neurosymbolic offer validation in regulated procurement",
+  "venue": "Springer LNCS",
+  "year": 2027,
+  "process": "Procurement contracts",
+  "context": "Regulated public academic institution (Merseburg University of Applied Sciences) subject to GDPR, auditability and legal verifiability rules",
+  "llm": "Neurosymbolic pipeline: local LLM predicate extraction (Qwen2.5-14B-Instruct via MCSR and CISC) + Logic Tensor Network fuzzy rule layer (Gödel, Product, Łukasiewicz t-norms)",
+  "method": "Empirical cross-validation (real corpus)",
+  "sample": "200 real PDF procurement documents from a German public university (35% valid offers, 65% non-offers); repeated stratified 5-fold cross-validation (25 test folds)",
+  "finding": "Pure LTN F1(pos) 0.899 (Łukasiewicz); MCSR-BestConf+LTN 0.874 (Product t-norm); fine-tuned BERT 0.859; single 14B LLM 0.843 (single 32B LLM 0.884). Provides explainable, auditable rule truth values grounded in text passages.",
+  "doi": "10.1007/978-3-032-32335-4_19"
+ },
+ {
+  "id": "Joshi2026",
+  "study": "Joshi et al. (2026)",
+  "title": "A multi-agent large language model framework for intelligent vendor evaluation and risk-aware procurement decisions",
+  "venue": "Scientific Reports",
+  "year": 2026,
+  "process": "Supplier selection",
+  "context": "Strategic sourcing across pharmaceutical/healthcare and corporate procurement environments",
+  "llm": "Multi-agent LLM framework (LAMBDA architecture) with 5–6 agents (Financial Viability, Risk Exposure, Sentiment Analysis, Industry Benchmarking, Strategy & Decision) using local Llama 2 on structured financials and news/social-media feeds",
+  "method": "Case study with NLP metrics",
+  "sample": "3 Indian healthcare/pharma vendors (Ajanta Pharma, Piramal Pharma, Dr. Lal PathLabs); qualitative dimensions plus BLEU, METEOR, BERTScore, readability",
+  "finding": "Piramal Pharma achieved the highest BERTScore (0.758) and qualitative accuracy/coherence (4.6/5.0); Ajanta Pharma the highest readability (11.42 Flesch-Kincaid). Combining structured financial metrics with real-time news sentiment supported vendor risk profiling; no comparison against human buyers or a non-LLM baseline.",
+  "doi": "10.1038/s41598-026-50952-x"
+ },
+ {
+  "id": "Lei2026",
+  "study": "Lei (2026)",
+  "title": "A rule-guided retrieval-augmented framework for intelligent contract review based on clause-type classification",
+  "venue": "IEEE ICAIDE 2026",
+  "year": 2026,
+  "process": "Procurement contracts",
+  "context": "Enterprise legal review and transaction compliance management for equipment procurement and sales contracts",
+  "llm": "Rule-guided RAG framework (DeepSeek) with 11 clause types, keyword matching, dense retrieval, reranking, an audit rule base and human-in-the-loop review",
+  "method": "Pilot evaluation with baselines",
+  "sample": "25 equipment procurement and sales contracts, 486 segmented clauses, 96 audit rules, 11 clause types, annotated by legal professionals",
+  "finding": "86.4% clause classification accuracy, rule retrieval Precision@5 0.82, risk detection F1 0.77 (DeepSeek only 0.56, vanilla RAG 0.67), redundancy 10.8% (vs. 32.5% and 21.4%), traceability coverage 96.0%.",
+  "doi": "10.1109/ICAIDE69370.2026.11604567"
+ },
+ {
+  "id": "Lin2025",
+  "study": "Lin et al. (2025)",
+  "title": "GPT-augmented Bayesian reinforcement learning framework for multi-objective supplier selection",
+  "venue": "IEEE Transactions on Engineering Management",
+  "year": 2025,
+  "process": "Supplier selection",
+  "context": "Globalised, geo-sensitive semiconductor supply networks (case study: German power semiconductor manufacturer \"German Semi A\")",
+  "llm": "\"i-SUP\" framework: fine-tuned GPT (GeoRisk, ESGRisk, TechCap extraction), Bayesian BWM, Bayesian belief networks, deep RL (DQN/PPO) for weekly allocation, NSGA-II for seasonal contracts, SHAP/attention XAI",
+  "method": "Empirical case study with stress tests",
+  "sample": "36-month transaction dataset (Jan 2021–Dec 2023), 18 core suppliers, 1.8M-sentence news/social-media corpus, 30 Monte-Carlo replications",
+  "finding": "Delay rate 5.6% (vs. 9.1% without RL), 1.9 ESG incidents/year, USD 4.4M annual net savings (3.7% cost reduction), geopolitical/ESG shocks detected 19–27 days earlier than statistical baselines, sub-300 ms XAI explanations with 93% local fidelity.",
+  "doi": "10.1109/TEM.2025.3603183"
+ },
+ {
+  "id": "Mishra2026",
+  "study": "Mishra & Bhatt (2026)",
+  "title": "ALIGN: Adaptive latent inference for guided negotiation with structured large language models",
+  "venue": "IEEE CASE",
+  "year": 2026,
+  "process": "Supplier negotiation",
+  "context": "Procurement and contracting settings where opponent preferences are private and strategically concealed",
+  "llm": "ALIGN framework: GPT-5.2 buyer with structured pipeline (opponent parsing, latent belief interval updating, confidence estimation, preference alignment, constraint enforcement)",
+  "method": "Controlled simulation experiment",
+  "sample": "Multi-turn price negotiations in NegotiationArena; 10 runs per pairing; seller cost C = 40, buyer willingness to pay W = 60; sellers GPT-5.2, GPT-5.1, Claude Sonnet 4.5",
+  "finding": "Mean Buyer Price Advantage improved 1.75× to 6.6× over standard LLM buyers (0.525 vs. 0.300; 0.660 vs. 0.120; 0.725 vs. 0.100) with near-zero inference error (0.020–0.028).",
+  "doi": "10.1109/CASE69030.2026.11704205"
+ },
+ {
+  "id": "Mizushina2025",
+  "study": "Mizushina et al. (2025)",
+  "title": "Discovering deep-tier suppliers: LLM-driven manufacturing site inference for enhanced visibility",
+  "venue": "ACM SIGSPATIAL GeoAI 2025",
+  "year": 2025,
+  "process": "Buyer–supplier interaction",
+  "context": "Multi-tier global manufacturing supply chains (Hitachi Ltd. internal procurement for inspection, manufacturing and surface-processing machinery)",
+  "llm": "Fine-tuned Llama 3 (domain data with HS codes), few-shot prompting for ISO 9001 PDF extraction, multi-source conflict resolution, geocoding APIs",
+  "method": "Empirical validation vs. specialist ground truth",
+  "sample": "Internal BOMs with 3,706 parts across 3 machine categories (A: 1,374; B: 2,034; C: 298), verified against manual ground truth from procurement specialists",
+  "finding": "Location accuracy 86.7% (A), 80.1% (B), 83.1% (C) vs. 47.5–53.3% for a generic LLM; manual supply-chain mapping time reduced from over 3 weeks to under 2 hours (~80% less manual effort).",
+  "doi": "10.1145/3764912.3770812"
+ }
+];
+
+const tbody=document.getElementById('tbody'), q=document.getElementById('q'), fP=document.getElementById('fProc'), fM=document.getElementById('fMeth');
+[...new Set(papers.map(p=>p.process))].forEach(v=>fP.add(new Option(v,v)));
+[...new Set(papers.map(p=>p.method))].forEach(v=>fM.add(new Option(v,v)));
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function render(){
+  const s=q.value.toLowerCase();
+  const rows=papers.filter(p=>(!fP.value||p.process===fP.value)&&(!fM.value||p.method===fM.value)&&(!s||Object.values(p).join(' ').toLowerCase().includes(s)));
+  tbody.innerHTML=rows.map(p=>`<tr class="row-link border-b border-slate-100 align-top" onclick="window.open('https://doi.org/${p.doi}','_blank','noopener')" title="Open DOI ${p.doi}">
+    <td class="py-3 pr-3"><p class="font-semibold text-slate-900">${esc(p.study)}</p><p class="text-xs text-slate-500 mt-0.5">${esc(p.title)}</p><p class="text-xs text-indigo-600 mt-0.5">${esc(p.venue)} · doi:${esc(p.doi)}</p></td>
+    <td class="py-3 pr-3"><span class="pill bg-slate-100 text-slate-700">${esc(p.process)}</span></td>
+    <td class="py-3 pr-3 text-slate-600">${esc(p.context)}</td>
+    <td class="py-3 pr-3 text-slate-600">${esc(p.llm)}</td>
+    <td class="py-3 pr-3 text-slate-600"><p class="font-medium text-slate-700">${esc(p.method)}</p><p class="text-xs text-slate-500 mt-1">${esc(p.sample)}</p></td>
+    <td class="py-3 text-slate-700">${esc(p.finding)}</td></tr>`).join('');
+  document.getElementById('count').textContent=`Showing ${rows.length} of ${papers.length} studies`;
+}
+[q,fP,fM].forEach(el=>el.addEventListener('input',render)); render();
+
+const css=getComputedStyle(document.documentElement), v=n=>css.getPropertyValue(n).trim();
+Chart.defaults.font.family='Inter, ui-sans-serif, system-ui, sans-serif';
+Chart.defaults.color=v('--text-secondary');
+const gridC=v('--grid');
+
+const valueLabels={id:'valueLabels',afterDatasetsDraw(ch){const {ctx}=ch;ctx.save();ctx.font='600 12px Inter, system-ui, sans-serif';ctx.fillStyle='#191919';ctx.textBaseline='middle';
+  ch.getDatasetMeta(0).data.forEach((bar,i)=>{ctx.fillText(ch.data.datasets[0].data[i].toLocaleString('en-US'),bar.x+6,bar.y);});ctx.restore();}};
+new Chart(document.getElementById('prismaChart'),{type:'bar',plugins:[valueLabels],
+  data:{labels:['Identified (Scopus + WoS)','After deduplication','Full texts sought','Full texts assessed','Included'],
+    datasets:[{label:'Records',data:[945,798,73,24,7],backgroundColor:[v('--seq-250'),v('--seq-350'),v('--seq-450'),v('--seq-550'),v('--seq-650')],borderRadius:4,borderSkipped:false,barPercentage:.7}]},
+  options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},
+    tooltip:{callbacks:{afterLabel:c=>['','147 duplicates removed','725 excluded (E1 518, E2 207)','49 without full text (E4)','17 excluded at full text'][c.dataIndex]}}},
+    scales:{x:{max:1100,grid:{color:gridC},border:{display:false}},y:{grid:{display:false},border:{display:false}}}}});
+
+new Chart(document.getElementById('yearChart'),{type:'bar',
+  data:{labels:['2023','2024','2025','2026','2027*'],datasets:[{label:'Screened records',data:[10,63,203,494,28],backgroundColor:v('--series-1'),borderRadius:4,borderSkipped:'start',barPercentage:.6}]},
+  options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.parsed.y} records`}}},
+    scales:{y:{beginAtZero:true,grid:{color:gridC},border:{display:false}},x:{grid:{display:false},border:{display:false}}}}});
+
+const procLabels=['Procurement contracts','Supplier selection','Supplier negotiation','Buyer–supplier interaction'];
+new Chart(document.getElementById('processChart'),{type:'doughnut',
+  data:{labels:procLabels,datasets:[{data:[3,2,1,1],backgroundColor:[v('--series-1'),v('--series-2'),v('--series-3'),v('--series-4')],borderColor:'#fff',borderWidth:2,hoverOffset:6}]},
+  options:{maintainAspectRatio:false,cutout:'58%',plugins:{legend:{position:'bottom',labels:{boxWidth:12,color:v('--text-primary'),
+    generateLabels:ch=>ch.data.labels.map((l,i)=>({text:`${l} (${ch.data.datasets[0].data[i]})`,fillStyle:ch.data.datasets[0].backgroundColor[i],strokeStyle:'#fff',lineWidth:0,index:i}))}},
+    tooltip:{callbacks:{label:c=>`${c.label}: ${c.parsed} ${c.parsed===1?'study':'studies'}`}}}}});
+
+new Chart(document.getElementById('perfChart'),{type:'bar',
+  data:{labels:[['An et al. 2026','F1 · contract risk'],['Lei 2026','F1 · contract risk'],['Mizushina et al. 2025','Accuracy · product A'],['Haufe & Stolz. 2027','F1 · offer validation']],
+    datasets:[{label:'Plain LLM baseline',data:[0.78,0.56,0.533,0.884],backgroundColor:v('--series-2'),borderRadius:4,borderSkipped:'start'},
+              {label:'Proposed pipeline',data:[0.90,0.77,0.867,0.874],backgroundColor:v('--series-1'),borderRadius:4,borderSkipped:'start'}]},
+  options:{maintainAspectRatio:false,plugins:{legend:{position:'top',align:'start',labels:{boxWidth:12,color:v('--text-primary')}},
+    tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y.toFixed(3)}`}}},
+    scales:{y:{min:0,max:1,grid:{color:gridC},border:{display:false}},x:{grid:{display:false},border:{display:false},ticks:{maxRotation:0,autoSkip:false}}}}});
+</script>
+</body>
+</html>
